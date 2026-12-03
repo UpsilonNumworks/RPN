@@ -150,7 +150,7 @@ struct SpecialOperators {
 };
 
 I18n::Message Stack::operator()(Stack::SpecialOperation op, Context *context) {
-  const static SpecialOperators specialOperators[] = {
+  const SpecialOperators specialOperators[] = {
     { Stack::Exp, 1, [](const Stack& s) -> Expression { return Power::Builder(Constant::Builder(UCodePointScriptSmallE), s(0)); } },
     { Stack::CommonLogarithm, 1, [](const Stack& s) -> Expression { return CommonLogarithm::Builder(s(0)); } },
     { Stack::Square, 1, [](const Stack& s) -> Expression { return Power::Builder(s(0), Rational::Builder(2)); } },
